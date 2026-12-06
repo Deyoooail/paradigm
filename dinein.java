@@ -11,14 +11,16 @@ public class dinein {
         String[] food = {"Chicken Adobo", "Pork Sinigang", "Fried Chicken", "Pancit Canton", "Rice", "Iced Tea"};
         int[] price = {150, 180, 160, 120, 25, 40};
         int[] qty = new int[6];
-
-        int hasBooking, resNum, atTable, available, pick, another, item, amount, ordered, total, showPrice, wantReview, rating, orderId;
+        //matao matao matao
+        int hasBooking, resNum, atTable, available, pick, another, item, amount, ordered, total, showPrice, wantReview, rating, orderId, waitTime, arrived;
         String items = "";
         int table = -1;             // table the customer sits at (-1 = none yet)
         int checkTables = 0;        // 1 = go to "Check available tables"
         int goToMenu = 0;           // 1 = customer is seated, show the food menu
         String comment;
-
+        
+        //matao matao
+        
         System.out.print("\n========================================================\n");
         System.out.println("                       DINE IN");
         System.out.print("========================================================\n");
@@ -169,6 +171,36 @@ public class dinein {
                 }
             }while(item != 0 || ordered == 0);
 
+            // matao
+            waitTime = 5 + ordered;
+            if(waitTime > 15){
+                waitTime = 15;
+            }
+            System.out.printf("\nYour order was sent to the kitchen. Estimated waiting time: %d minutes.%n", waitTime);
+
+            do{
+                System.out.print("\nWaiting... ");
+                for(int s = waitTime; s >= 1; s--){
+                    System.out.print(s + " min  ");
+                    Thread.sleep(1000);     // 1 second = 1 minute
+                }
+                System.out.println("\nTime's up!");
+
+                // matao
+                do{
+                    System.out.print("\nHas your order arrived?  [1] Yes  [2] No, follow up : ");
+                    arrived = inp.nextInt();
+                    if(arrived != 1 && arrived != 2){
+                        System.out.println("Please only select the right numbers, thank you.");
+                    }
+                }while(arrived != 1 && arrived != 2);
+
+                if(arrived == 2){
+                    System.out.printf("\nFollow-up sent! The kitchen is rushing the order for Table %d. About 5 more minutes.%n", table + 1);
+                    waitTime = 5;   // 5 more minutes after a follow-up
+                }
+            }while(arrived == 2);
+
             // Food is served, customer eats
             System.out.println("\nYour food is served. Enjoy your meal!");
 
@@ -188,7 +220,7 @@ public class dinein {
                     items = items + food[i] + " x" + qty[i] + "  ";
                 }
             }
-            System.out.printf("   TOTAL                P%d%n", total);
+            System.out.printf("   TOTAL                  P%d%n", total);
 
             // Customer pays
             do{
